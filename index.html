@@ -9,14 +9,19 @@ canvas{touch-action:none;cursor:grab;display:block}
 canvas:active{cursor:grabbing}
 nav,footer{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:min(1vw,9px)}
 nav{top:5%;flex-wrap:wrap}
-footer{bottom:4%;flex-direction:column}
+#styles{display:flex;gap:5px;align-items:center}@media(max-width:420px){#styles{gap:3px}button{font-size:12px;padding:7px 5px}}footer{bottom:4%;flex-direction:column}
 button{cursor:pointer;padding:7px min(1.7vw,15px);border:1px solid #f5c7ac;border-radius:22px;background:#fffaf3;color:#863c2b;font:inherit}
 button[aria-pressed=true]{background:#b74432;color:white;border-color:#b74432}
 @media(max-height:420px){footer{bottom:2%}footer span{display:none}nav{top:2%}}
 </style>
 <body>
 <nav aria-label="表情"></nav>
-<footer><button id="pig">显示小猪</button><span>拖动旋转　·　轻点弹跳　·　双击回正</span></footer>
+<footer><div id="styles" role="group" aria-label="造型">
+  <button data-style="first" aria-pressed="false">初代</button>
+  <button data-style="second" aria-pressed="false">二代</button>
+  <button data-style="camellia" aria-pressed="true">山茶花</button>
+  <button id="pig">显示小猪</button>
+</div><span>拖动旋转　·　轻点弹跳　·　双击回正</span></footer>
 <script type="module" src="./demo.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ if(!document.createElement('canvas').getContext('webgl2')){
   throw Error('WebGL 2 unavailable');
 }
 const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
-const pet=makeHinome();
+let pet=makeHinome();
 let riding=false;
 scene.add(pet.root);
 const el=renderer.domElement;
@@ -43,6 +43,17 @@ function showPig(on){
  toggle.textContent=on?'隐藏小猪':'显示小猪';
  toggle.setAttribute('aria-pressed',on);
  resize();
+}
+const styles=document.querySelectorAll('#styles button[data-style]');
+for(const button of styles){
+  button.onclick=()=>{
+    if(button.getAttribute('aria-pressed')==='true')return;
+    pet.dispose();
+    pet=makeHinome({style:button.dataset.style});
+    scene.add(pet.root);
+    showPig(riding);
+    for(const item of styles)item.setAttribute('aria-pressed',item===button);
+  };
 }
 toggle.onclick=()=>showPig(!riding);
 showPig(new URLSearchParams(location.search).has('pig'));

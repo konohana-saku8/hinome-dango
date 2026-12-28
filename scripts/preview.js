@@ -35,6 +35,14 @@ try {
   await pig.click();
   await frame();
   assert.equal(await pig.innerText(),'隐藏小猪');
+  const looks = new Set();
+  for (const style of ['first','second','camellia']) {
+    await page.locator('[data-style="'+style+'"]').click();
+    await frame();
+    assert.equal(await pig.getAttribute('aria-pressed'),'true');
+    looks.add((await page.screenshot({clip:{x:50,y:88,width:420,height:310}})).toString('base64'));
+  }
+  assert.equal(looks.size,3);
   if (write) {
     await page.addStyleTag({content:'nav,footer{display:none}'});
     await page.setViewportSize({width:900,height:700});

@@ -29,7 +29,8 @@
 ```js
 import { makeHinome } from 'hinome-dango';
 
-const pet = makeHinome();
+// style 可选 'first'（初代）、'second'（二代）、'camellia'（默认山茶花）
+const pet = makeHinome({ style: 'first' });
 scene.add(pet.root);
 pet.showPig(true);
 
