@@ -1,0 +1,26 @@
+{
+  "name": "hinome-dango",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "火羽团子 · Three.js 交互模型",
+  "exports": "./models/hinome.js",
+  "files": [
+    "models",
+    "THREE-LICENSE.txt",
+    "docs"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/preview.js",
+    "preview": "node scripts/preview.js --write"
+  },
+  "peerDependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "three": "0.188.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

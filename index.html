@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>火羽团子 · Hinome Dango</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 50% 47%,#fffcf2,#ffe5db);overflow:hidden;color:#915648;font:14px system-ui,sans-serif}
+canvas{touch-action:none;cursor:grab;display:block}
+canvas:active{cursor:grabbing}
+nav,footer{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:min(1vw,9px)}
+nav{top:5%;flex-wrap:wrap}
+footer{bottom:4%;flex-direction:column}
+button{cursor:pointer;padding:7px min(1.7vw,15px);border:1px solid #f5c7ac;border-radius:22px;background:#fffaf3;color:#863c2b;font:inherit}
+button[aria-pressed=true]{background:#b74432;color:white;border-color:#b74432}
+@media(max-height:420px){footer{bottom:2%}footer span{display:none}nav{top:2%}}
+</style>
+<body>
+<nav aria-label="表情"></nav>
+<footer><button id="pig">显示小猪</button><span>拖动旋转　·　轻点弹跳　·　双击回正</span></footer>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>
